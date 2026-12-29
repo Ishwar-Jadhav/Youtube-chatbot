@@ -7,14 +7,14 @@ This project is a retrieval-augmented generation (RAG) pipeline in a single Jupy
 ## How it works
 
 ```mermaid
-flowchart LR
-    A[Video ID] --> B[Fetch transcript]
-    B --> C[Split into chunks]
-    C --> D[Create embeddings]
+flowchart TD
+    A[Video ID] --> B[Transcript]
+    B --> C[Chunks]
+    C --> D[Embeddings]
     D --> E[(FAISS index)]
-    Q[Question] --> F[Retrieve top 4 chunks]
+    Q[Question] --> F[Top 4 chunks]
     E --> F
-    F --> G[Prompt: context + question]
+    F --> G[Prompt]
     Q --> G
     G --> H[LLM]
     H --> I[Answer]
